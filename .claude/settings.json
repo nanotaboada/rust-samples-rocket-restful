@@ -2,6 +2,10 @@
   "permissions": {
     "allow": [
       "Bash(cargo *)"
+    ],
+    "deny": [
+      "Read(/.env)",
+      "Edit(/.env)"
     ]
   }
 }

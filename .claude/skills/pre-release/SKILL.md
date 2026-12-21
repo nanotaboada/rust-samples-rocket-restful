@@ -1,3 +1,11 @@
+---
+name: pre-release
+description: Prepare and tag a release (next player codename, version bump, release branch, CHANGELOG, PR, annotated tag). Run only when the user asks.
+disable-model-invocation: true
+---
+
+# Pre-release checklist
+
 Run the pre-release checklist for this project. Work through all three phases
 in order, pausing for explicit confirmation at each decision point before
 proceeding. Never create a branch, commit, tag, or push without approval.
@@ -69,18 +77,19 @@ proceeding. Never create a branch, commit, tag, or push without approval.
      - `[unreleased]` → `.../compare/vX.Y.Z-{player}...HEAD`
      - Add `[X.Y.Z - PlayerName]` → `.../compare/v{prev-tag}...vX.Y.Z-{player}`
 
-3. Show the full diff of `CHANGELOG.md` and propose this commit message:
+3. Run `/pre-commit` on the uncommitted change, manually skipping step 1 —
+   do not re-run or re-attempt the CHANGELOG update; it was already
+   completed above. Open with: "Skip step 1 — CHANGELOG was already updated
+   as part of this release branch." Proceed directly with steps 2–10,
+   including the CodeRabbit review, and stop at its commit proposal.
+
+4. Show the full diff of `CHANGELOG.md` and propose this commit message:
 
    ```bash
    docs(changelog): prepare release notes for vX.Y.Z-{player} (#issue)
    ```
 
    **Wait for explicit approval before committing.**
-
-4. Run `/pre-commit`, manually skipping step 1 — do not re-run or re-attempt
-   the CHANGELOG update; it was already completed above. Open with: "Skip
-   step 1 — CHANGELOG was already updated as part of this release branch."
-   Proceed directly with steps 2–7.
 
 5. Propose opening a PR from `release/vX.Y.Z-{player}` into `master`.
    **Wait for explicit approval before opening.**
@@ -98,12 +107,15 @@ proceeding. Never create a branch, commit, tag, or push without approval.
    - The PR has been merged into `master`
 
 2. Once confirmed, run:
+
    ```bash
    git checkout master && git pull origin master
    ```
-   and show the resulting `git log --oneline -3`.
+
+   Show the resulting `git log --oneline -3`.
 
 3. Propose the annotated tag:
+
    ```bash
    git tag -a vX.Y.Z-{player} -m "Release X.Y.Z - PlayerName"
    ```
@@ -111,6 +123,7 @@ proceeding. Never create a branch, commit, tag, or push without approval.
    **Wait for explicit approval before creating the tag.**
 
 4. Create the tag, then propose:
+
    ```bash
    git push origin vX.Y.Z-{player}
    ```
