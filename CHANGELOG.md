@@ -67,6 +67,10 @@ Release codenames follow an A-Z sequence using Ballon d'Or award nominees surnam
 
 ### Fixed
 
+- `.github/dependabot.yml`: remove the `cooldown` block from `github-actions`,
+  which does not support per-semver cooldowns and made Dependabot reject the
+  file; the default 3-day cooldown applies (#258)
+
 ### Removed
 
 ---
