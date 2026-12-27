@@ -44,6 +44,12 @@ Release codenames follow an A-Z sequence using Ballon d'Or award nominees surnam
 
 ### Added
 
+- Claude Code skills `change-endpoint`, `change-data`, `upgrade-runtime` (latest
+  stable Rust), and `create-adr` in `.claude/skills/` (#250)
+- Path-scoped Claude Code rule `.claude/rules/testing.md`, loaded only when a
+  file under `tests/` is read (#250)
+- `permissions.deny` for reading or editing `.env` in `.claude/settings.json`
+  (#250)
 - `.github/workflows/dependabot-auto-merge.yml`: enables GitHub auto-merge
   (squash) on Dependabot pull requests that are not semver-major updates; the
   required `test` check still gates every merge (#251)
@@ -51,6 +57,20 @@ Release codenames follow an A-Z sequence using Ballon d'Or award nominees surnam
 
 ### Changed
 
+- `CLAUDE.md` reordered (Overview, Structure, Coding Guidelines, Commands,
+  Agent Mode, Invariants, ADRs, Claude Code) and trimmed to 89 lines; the key
+  design folded into Structure, test guidance moved to
+  `.claude/rules/testing.md`, the pre-commit list replaced by a pointer to
+  `/pre-commit`, Key workflows reduced to skill pointers (#250)
+- `rust-toolchain.toml` version may change through an approved
+  `upgrade-runtime` (#250)
+- `pre-commit` and `pre-release` moved from `.claude/commands/` to
+  `.claude/skills/`; `pre-release` sets `disable-model-invocation: true` and
+  runs `/pre-commit` before the release commit (#250)
+- `/pre-commit` includes the ADR and README/`.coderabbit.yaml` checks
+  previously listed only in `CLAUDE.md` (#250)
+- `create-issue` skill points to `.github/ISSUE_TEMPLATE/` and uses the
+  template labels (#250)
 - `.github/workflows/dependabot-auto-merge.yml`: auto-merge every Dependabot
   pull request, majors included, once the required `test` check passes;
   drop the `dependabot/fetch-metadata` step (#254)
@@ -66,6 +86,9 @@ Release codenames follow an A-Z sequence using Ballon d'Or award nominees surnam
 - Trimmed codebase-derivable content from `CLAUDE.md` (tech stack, directory tree, quick-start commands, ADR list, duplicate commit section); moved issue templates to the `create-issue` skill in `.claude/skills/`; replaced the hardcoded co-author model with the line Claude Code provides in `CLAUDE.md` and the `/pre-commit` command
 
 ### Fixed
+
+- CodeRabbit step in `/pre-commit` uses `coderabbit review --uncommitted
+  --agent`; the previous flags are no longer accepted by the CLI (#250)
 
 ### Removed
 
